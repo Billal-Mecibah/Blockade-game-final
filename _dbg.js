@@ -1,0 +1,16 @@
+﻿global.window = global;
+global.document = { getElementById: () => null, addEventListener: ()=>{}, querySelectorAll: ()=>[] , readyState: 'loading' };
+global.AudioContext = class { constructor(){ this.destination={}; this.currentTime=0; this.state='running'; } createGain(){ return {gain:{value:0, exponentialRampToValueAtTime(){}} , connect(){}} } createOscillator(){ return {type:'',frequency:{value:0},connect(){},start(){},stop(){}} } resume(){return Promise.resolve();} };
+global.requestAnimationFrame = (fn)=>0; global.cancelAnimationFrame = ()=>{}; global.navigator = {};
+global.showScreen = ()=>{}; global.showToast = ()=>{}; global.triggerGameNotice = ()=>{};
+global.$ = (id)=>({classList:{add(){},remove(){},toggle(){},contains(){return false;}}, style:{}, textContent:'', innerHTML:'', appendChild(){}, remove(){} , setAttribute(){}});
+global.qsa = ()=>[]; global.isScreenActive = ()=>true;
+const API = require('./script.js');
+const I = API._internals();
+const L = I._live();
+L.setGameMode('pass');
+I.setupFreshMatch();
+console.log('hWalls len', L.hWalls.length);
+console.log('hWalls[0]', L.hWalls[0]);
+console.log('vWalls len', L.vWalls.length);
+console.log('p1', L.playerPieces.p1);

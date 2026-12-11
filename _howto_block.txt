@@ -1,0 +1,49 @@
+    <!-- ===================================================================
+         HOW TO PLAY SCREEN
+         =================================================================== -->
+    <div id="how-to-play-screen" class="screen">
+        <div class="subscreen-shell pixel-card" style="max-width:540px;">
+            <span class="screen-kicker">TACTICAL BRIEFING</span>
+            <h2 class="screen-title">HOW TO PLAY</h2>
+            <p class="screen-subtitle">MASTER MOVEMENT, BLOCKADES, AND PATH CONTROL</p>
+            <div class="rules-card">
+                <div class="rule-row">
+                    <span class="rule-icon">🎯</span>
+                    <div>
+                        <h3 class="rule-title">OBJECTIVE</h3>
+                        <p class="rule-text">REACH YOUR OPPOSITE GLOW EDGE ON THE BOARD BEFORE ANY RIVAL DOES.</p>
+                    </div>
+                </div>
+                <div class="rule-row">
+                    <span class="rule-icon">👣</span>
+                    <div>
+                        <h3 class="rule-title">MOVEMENT</h3>
+                        <p class="rule-text">EACH TURN YOU MAY MOVE ONE TILE UP, DOWN, LEFT OR RIGHT. YOU CANNOT MOVE DIAGONALLY.</p>
+                    </div>
+                </div>
+                <div class="rule-row">
+                    <span class="rule-icon">🧱</span>
+                    <div>
+                        <h3 class="rule-title">WALLS</h3>
+                        <p class="rule-text">PLACE WALLS TO BLOCK RIVALS. WALLS MUST ALWAYS LEAVE EVERY PLAYER A VALID PATH.</p>
+                    </div>
+                </div>
+                <div class="rule-row">
+                    <span class="rule-icon">⏱️</span>
+                    <div>
+                        <h3 class="rule-title">TIMER</h3>
+                        <p class="rule-text">EACH TURN HAS A 30-SECOND COUNTDOWN. LET IT EXPIRE AND YOU LOSE YOUR TURN.</p>
+                    </div>
+                </div>
+                <div class="rule-row">
+                    <span class="rule-icon">🏆</span>
+                    <div>
+                        <h3 class="rule-title">WINNING</h3>
+                        <p class="rule-text">THE FIRST OPERATOR TO TOUCH THE OPPOSITE EDGE (OR CENTER IN 4P) WINS THE MATCH.</p>
+                    </div>
+                </div>
+            </div>
+            <button class="pixel-btn red compact" style="margin-top:18px;" onclick="showScreen('menu-screen')">BACK</button>
+        </div>
+    </div>
+

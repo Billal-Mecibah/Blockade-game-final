@@ -1,0 +1,966 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <meta name="theme-color" content="#05030A">
+    <meta name="description" content="BLOCKADE × SCC (Start Coding Club) — Competitive multiplayer strategy arena. Red vs Blue vs Green vs Yellow.">
+    <meta name="author" content="Fahad Islam">
+    <title>BLOCKADE × SCC — Start Coding Club</title>
+    <link rel="icon" type="image/svg+xml" href="assets/branding/scc-mark-color.svg">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
+    <script src="https://unpkg.com/peerjs@1.5.2/dist/peerjs.min.js"></script>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <!-- ===================================================================
+         PRELOADER SCREEN
+         =================================================================== -->
+    <div id="preloader-screen" class="screen active-screen">
+        <div class="pixel-card preloader-card">
+            <img src="assets/branding/scc-mark-color.svg" alt="Start Coding Club Emblem" class="scc-brand-logo preloader-mark">
+            <h1 class="game-title">BLOCKADE</h1>
+            <img src="assets/branding/scc-lockup-club-white.svg" alt="Start Coding Club" class="scc-brand-logo preloader-lockup">
+            <p class="preload-status">INITIALIZING ARENA CORE...</p>
+            <div class="preload-track">
+                <div id="preload-bar"></div>
+            </div>
+        </div>
+    </div>
+
+    <!-- ===================================================================
+         MAINTENANCE SCREEN
+         =================================================================== -->
+    <div id="maintenance-screen" class="screen">
+        <div class="pixel-card maintenance-card">
+            <div class="scc-mini-topbar">
+                <img src="assets/branding/scc-lockup-scc-white.svg" alt="SCC" class="scc-brand-logo" style="height: 28px;">
+            </div>
+            <div class="maintenance-badge">⚠️ SYSTEM MAINTENANCE</div>
+            <h1 class="maintenance-title">ARENA OFFLINE</h1>
+            <p class="maintenance-copy">
+                WE ARE UPDATING OUR SERVER NODES AND HARDENING ARENA SYSTEM LOGIC.<br><br>
+                PLEASE CHECK BACK LATER, OPERATOR.
+            </p>
+            <div class="maintenance-status-line">[ SYSTEM STATUS: OFFLINE ]</div>
+        </div>
+    </div>
+
+    <!-- ===================================================================
+         GLOBAL TOAST & NEWS TICKER
+         =================================================================== -->
+    <div id="game-toast" class="toast-popup hide">SYSTEM ACTIVE</div>
+    <div id="news-ticker" class="news-ticker hide">
+        <span class="ticker-label">SCC LIVE</span>
+        <div class="ticker-track">
+            <span class="ticker-text">
+                ⚡ BLOCKADE × START CODING CLUB EDITION IS LIVE ·
+                🏆 SEASON 1 RANKED LADDER NOW OPEN ·
+                🎁 DAILY LOGIN REWARDS ENABLED ·
+                🛠️ FOUND A BUG? REPORT IT VIA CONTACT US ·
+            </span>
+        </div>
+    </div>
+
+    <!-- ===================================================================
+         MAIN MENU SCREEN
+         =================================================================== -->
+    <div id="menu-screen" class="screen">
+        <div class="menu-shell">
+            <header class="scc-header-strip">
+                <img src="assets/branding/scc-lockup-club-white.svg" alt="Start Coding Club" class="scc-brand-logo scc-club-lockup">
+                <span class="scc-edition-pill"><span class="scc-edition-dot"></span> OFFICIAL EDITION</span>
+            </header>
+
+            <div class="menu-hero">
+                <div class="menu-emblem-wrap">
+                    <img src="assets/branding/scc-mark-color.svg" alt="SCC Emblem" class="scc-brand-logo">
+                </div>
+                <h1 class="game-title">BLOCKADE</h1>
+                <p class="game-subtitle">POWERED BY START CODING CLUB · STRATEGY ARENA</p>
+            </div>
+
+            <div class="menu-section-label">SELECT GAME MODE</div>
+
+            <div class="menu-buttons menu-modes-grid">
+                <button class="pixel-btn green mode-card-btn" onclick="showScreen('pass-select-screen')">
+                    <span class="mode-card-top">
+                        <span class="mode-card-badge">LOCAL</span>
+                        <svg class="mode-card-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+                            <path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M23 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/>
+                        </svg>
+                    </span>
+                    <span class="mode-card-title">PASS &amp; PLAY</span>
+                    <span class="mode-card-desc">2P or 4P · Share one device</span>
+                </button>
+
+                <button class="pixel-btn blue mode-card-btn" onclick="showScreen('ai-mode-select-screen')">
+                    <span class="mode-card-top">
+                        <span class="mode-card-badge">SOLO VS AI</span>
+                        <svg class="mode-card-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+                            <rect x="4" y="4" width="16" height="16" rx="2"/><rect x="9" y="9" width="6" height="6"/><path d="M9 1v3M15 1v3M9 20v3M15 20v3M20 9h3M20 14h3M1 9h3M1 14h3"/>
+                        </svg>
+                    </span>
+                    <span class="mode-card-title">VS AI BOT</span>
+                    <span class="mode-card-desc">5 tactical difficulty tiers</span>
+                </button>
+
+                <button class="pixel-btn orange mode-card-btn" onclick="showScreen('online-mode-select-screen')">
+                    <span class="mode-card-top">
+                        <span class="mode-card-badge">ONLINE</span>
+                        <svg class="mode-card-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+                            <circle cx="12" cy="12" r="10"/><line x1="2" y1="12" x2="22" y2="12"/><path d="M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z"/>
+                        </svg>
+                    </span>
+                    <span class="mode-card-title">ONLINE PVP (RANDOM)</span>
+                    <span class="mode-card-desc">Worldwide PeerJS matchmaking</span>
+                </button>
+
+                <button class="pixel-btn grey mode-card-btn" onclick="showScreen('sandbox-menu-screen')">
+                    <span class="mode-card-top">
+                        <span class="mode-card-badge">PRIVATE</span>
+                        <svg class="mode-card-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+                            <rect x="3" y="11" width="18" height="11" rx="2" ry="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/>
+                        </svg>
+                    </span>
+                    <span class="mode-card-title">SANDBOX ROOM</span>
+                    <span class="mode-card-desc">Create or join via 5-char code</span>
+                </button>
+            </div>
+
+            <div class="menu-secondary-row">
+                <button class="pixel-btn compact cyan" onclick="showScreen('how-to-play-screen')">HOW TO PLAY</button>
+                <button class="pixel-btn compact purple" onclick="showScreen('leaderboard-screen')">LEADERBOARD</button>
+                <button class="pixel-btn compact grey" onclick="showScreen('settings-screen')">SETTINGS</button>
+            </div>
+
+            <div id="daily-reward-chip" class="daily-reward-chip" onclick="toggleModal('daily-reward-modal', true)">
+                <div class="reward-chip-inner">
+                    <div class="reward-chip-left">
+                        <span class="reward-chip-icon">🎁</span>
+                        <div>
+                            <span class="reward-chip-title">DAILY REWARD READY</span>
+                            <span class="reward-chip-sub">Claim bonus coins &amp; streak multiplier</span>
+                        </div>
+                    </div>
+                    <span class="reward-chip-cta">CLAIM</span>
+                </div>
+            </div>
+
+            <footer class="retro-footer">
+                <div class="footer-left">
+                    <span class="footer-link" onclick="toggleModal('about-modal', true)">ABOUT US</span>
+                    <span class="footer-link" onclick="toggleModal('contact-modal', true)">CONTACT US</span>
+                    <span class="footer-link" onclick="toggleModal('patch-notes-modal', true)">PATCH NOTES</span>
+                </div>
+                <div class="footer-right">
+                    <div class="money-logo-btn" onclick="toggleModal('donation-modal', true)" title="Support Developer">🪙 SUPPORT</div>
+                </div>
+            </footer>
+        </div>
+        <div class="version-stamp">SCC × BLOCKADE · v2.0.0 · BUILD 2026</div>
+    </div>
+
+    <!-- ===================================================================
+         PASS & PLAY MODE SELECTION
+         =================================================================== -->
+    <div id="pass-select-screen" class="screen">
+        <div class="subscreen-shell pixel-card">
+            <div class="scc-mini-topbar">
+                <img src="assets/branding/scc-mark-color.svg" alt="SCC" class="scc-brand-logo scc-mini-mark">
+                <span class="scc-mini-label">START CODING CLUB</span>
+            </div>
+            <span class="screen-kicker">LOCAL MULTIPLAYER</span>
+            <h2 class="screen-title">PASS &amp; PLAY MODE</h2>
+            <p class="screen-subtitle">SHARE ONE DEVICE WITH YOUR RIVALS</p>
+            <div class="menu-buttons">
+                <button class="pixel-btn green" onclick="launchDirectGame('pass', 2)">2 PLAYERS (8x8)</button>
+                <button class="pixel-btn orange" onclick="launchDirectGame('pass', 4)">4 PLAYERS (11x11)</button>
+                <button class="pixel-btn red compact" style="margin-top:6px;" onclick="showScreen('menu-screen')">BACK</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- ===================================================================
+         AI MODE SELECTION
+         =================================================================== -->
+    <div id="ai-mode-select-screen" class="screen">
+        <div class="subscreen-shell pixel-card">
+            <div class="scc-mini-topbar">
+                <img src="assets/branding/scc-mark-color.svg" alt="SCC" class="scc-brand-logo scc-mini-mark">
+                <span class="scc-mini-label">START CODING CLUB</span>
+            </div>
+            <span class="screen-kicker">SINGLE PLAYER</span>
+            <h2 class="screen-title">SELECT AI ARENA</h2>
+            <p class="screen-subtitle">BATTLE AGAINST MACHINE INTELLIGENCE</p>
+            <div class="menu-buttons">
+                <button class="pixel-btn green" onclick="openAIDifficultyScreen(2)">2 PLAYERS (VS 1 BOT)</button>
+                <button class="pixel-btn orange" onclick="openAIDifficultyScreen(4)">4 PLAYERS (VS 3 BOTS)</button>
+                <button class="pixel-btn red compact" style="margin-top:6px;" onclick="showScreen('menu-screen')">BACK</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- ===================================================================
+         AI DIFFICULTY SELECTION
+         =================================================================== -->
+    <div id="ai-menu-screen" class="screen">
+        <div class="subscreen-shell pixel-card">
+            <div class="scc-mini-topbar">
+                <img src="assets/branding/scc-mark-color.svg" alt="SCC" class="scc-brand-logo scc-mini-mark">
+                <span class="scc-mini-label">AI ENGINE CALIBRATION</span>
+            </div>
+            <h2 class="screen-title" id="ai-menu-title">BOT DIFFICULTY</h2>
+            <p class="screen-subtitle">HIGHER TIERS = FASTER, SMARTER BOTS</p>
+            <div class="menu-buttons">
+                <button class="pixel-btn green difficulty-btn" onclick="launchAIGame('beginner')">
+                    <span class="diff-left"><span class="diff-tier-tag">T1</span> SMART</span>
+                    <span class="diff-bars" aria-hidden="true"><span class="on"></span><span></span><span></span><span></span><span></span></span>
+                </button>
+                <button class="pixel-btn blue difficulty-btn" onclick="launchAIGame('intermediate')">
+                    <span class="diff-left"><span class="diff-tier-tag">T2</span> NORMAL</span>
+                    <span class="diff-bars" aria-hidden="true"><span class="on"></span><span class="on"></span><span></span><span></span><span></span></span>
+                </button>
+                <button class="pixel-btn orange difficulty-btn" onclick="launchAIGame('pro')">
+                    <span class="diff-left"><span class="diff-tier-tag">T3</span> BEGINNER</span>
+                    <span class="diff-bars" aria-hidden="true"><span class="on"></span><span class="on"></span><span class="on"></span><span></span><span></span></span>
+                </button>
+                <button class="pixel-btn purple difficulty-btn" onclick="launchAIGame('god')">
+                    <span class="diff-left"><span class="diff-tier-tag">T4</span> UB</span>
+                    <span class="diff-bars" aria-hidden="true"><span class="on"></span><span class="on"></span><span class="on"></span><span class="on"></span><span></span></span>
+                </button>
+                <button class="pixel-btn hacker-cyber difficulty-btn" onclick="launchAIGame('hacker')">
+                    <span class="diff-left"><span class="diff-tier-tag">T5 · MAX</span> UB</span>
+                    <span class="diff-bars" aria-hidden="true"><span class="on"></span><span class="on"></span><span class="on"></span><span class="on"></span><span class="on"></span></span>
+                </button>
+                <button class="pixel-btn compact red" style="margin-top:6px;" onclick="showScreen('ai-mode-select-screen')">BACK</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- ===================================================================
+         ONLINE PVP SELECTION & OPERATOR TAG
+         =================================================================== -->
+    <div id="online-mode-select-screen" class="screen">
+        <div class="subscreen-shell pixel-card">
+            <div class="scc-mini-topbar">
+                <img src="assets/branding/scc-mark-color.svg" alt="SCC" class="scc-brand-logo scc-mini-mark">
+                <span class="scc-mini-label">PEERJS NETWORK</span>
+            </div>
+            <span class="screen-kicker">RANKED QUEUE</span>
+            <h2 class="screen-title">ONLINE PVP MATCH</h2>
+            <p class="screen-subtitle">RANDOM MATCHMAKING · WORLDWIDE</p>
+            <div class="menu-buttons">
+                <button class="pixel-btn green" onclick="openOnlineNameInput(2)">2 PLAYERS MATCH</button>
+                <button class="pixel-btn orange" onclick="openOnlineNameInput(4)">4 PLAYERS MATCH</button>
+                <button class="pixel-btn red compact" style="margin-top:6px;" onclick="showScreen('menu-screen')">BACK</button>
+            </div>
+        </div>
+    </div>
+
+    <div id="online-name-screen" class="screen">
+        <div class="subscreen-shell pixel-card">
+            <span class="screen-kicker">PLAYER PROFILE</span>
+            <h2 class="screen-title">ENTER OPERATOR TAG</h2>
+            <p class="screen-subtitle">IDENTIFY YOURSELF ON THE GLOBAL LADDER</p>
+            <div class="input-card" style="width:100%; max-width:360px;">
+                <label class="input-field-label" for="online-player-name">OPERATOR CALLSIGN</label>
+                <input type="text" id="online-player-name" placeholder="YOUR NAME" maxlength="10" value="PLAYER">
+            </div>
+            <div class="menu-buttons" style="margin-top:18px; max-width:360px;">
+                <button class="pixel-btn orange" onclick="submitNameAndFindMatch()">FIND MATCH</button>
+                <button class="pixel-btn red compact" onclick="showScreen('online-mode-select-screen')">BACK</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- ===================================================================
+         SANDBOX PRIVATE ROOMS FLOW
+         =================================================================== -->
+    <div id="sandbox-menu-screen" class="screen">
+        <div class="subscreen-shell pixel-card">
+            <div class="scc-mini-topbar">
+                <img src="assets/branding/scc-mark-color.svg" alt="SCC" class="scc-brand-logo scc-mini-mark">
+                <span class="scc-mini-label">PRIVATE ARENA</span>
+            </div>
+            <span class="screen-kicker">CUSTOM LOBBIES</span>
+            <h2 class="screen-title">SANDBOX HUBS</h2>
+            <p class="screen-subtitle">PRIVATE ROOMS · PLAY WITH FRIENDS</p>
+            <div class="menu-buttons">
+                <button class="pixel-btn green" onclick="openSandboxConfig(2)">2 PLAYERS ROOM</button>
+                <button class="pixel-btn orange" onclick="openSandboxConfig(4)">4 PLAYERS ROOM</button>
+                <button class="pixel-btn red compact" style="margin-top:6px;" onclick="showScreen('menu-screen')">BACK</button>
+            </div>
+        </div>
+    </div>
+
+    <div id="sandbox-action-screen" class="screen">
+        <div class="subscreen-shell pixel-card">
+            <span class="screen-kicker">ROOM SETUP</span>
+            <h2 class="screen-title" id="sandbox-action-title">SANDBOX OPTION</h2>
+            <p class="screen-subtitle">HOST A ROOM OR ENTER A 5-CHAR CODE</p>
+            <div class="menu-buttons">
+                <button class="pixel-btn green" onclick="showScreen('sandbox-host-name-screen')">CREATE CODE</button>
+                <button class="pixel-btn blue" onclick="showScreen('sandbox-join-screen')">ENTER CODE</button>
+                <button class="pixel-btn red compact" style="margin-top:6px;" onclick="showScreen('sandbox-menu-screen')">BACK</button>
+            </div>
+        </div>
+    </div>
+
+    <div id="sandbox-host-name-screen" class="screen">
+        <div class="subscreen-shell pixel-card">
+            <span class="screen-kicker">HOST CONFIGURATION</span>
+            <h2 class="screen-title">HOST OPERATOR TAG</h2>
+            <p class="screen-subtitle">SET YOUR NAME BEFORE GENERATING ROOM CODE</p>
+            <div class="input-card" style="width:100%; max-width:360px;">
+                <label class="input-field-label" for="sandbox-host-name">HOST CALLSIGN</label>
+                <input type="text" id="sandbox-host-name" placeholder="HOST NAME" maxlength="10" value="HOST">
+            </div>
+            <div class="menu-buttons" style="margin-top:18px; max-width:360px;">
+                <button class="pixel-btn green" onclick="submitSandboxHostAndGenerate()">GENERATE CODE</button>
+                <button class="pixel-btn red compact" onclick="showScreen('sandbox-action-screen')">BACK</button>
+            </div>
+        </div>
+    </div>
+
+    <div id="sandbox-host-screen" class="screen">
+        <div class="subscreen-shell pixel-card">
+            <span class="screen-kicker">HOST LOBBY</span>
+            <h2 class="screen-title">ROOM LOBBY</h2>
+            <p class="lobby-section-heading" style="margin-top:4px;">SHARE 5-LETTER CODE</p>
+            <div id="sandbox-code-display" class="room-code-vault">-----</div>
+            <button class="pixel-btn compact grey" style="margin-top:6px;" onclick="copyRoomCode()">📋 COPY CODE</button>
+
+            <p class="lobby-section-heading">CONNECTED PLAYERS</p>
+            <div id="sandbox-player-list-box" class="pixel-card lobby-list-surface"></div>
+            <p id="sandbox-host-status-sub" class="lobby-status-text">WAITING FOR ALL PLAYERS...</p>
+
+            <div class="menu-buttons" style="margin-top:16px; max-width:360px;">
+                <button class="pixel-btn green" id="sandbox-start-btn" style="display:none;" onclick="hostStartSandboxMatch()">START GAME ⚔️</button>
+                <button class="pixel-btn red compact" onclick="disconnectPeer()">CANCEL</button>
+            </div>
+        </div>
+    </div>
+
+    <div id="sandbox-join-screen" class="screen">
+        <div class="subscreen-shell pixel-card">
+            <span class="screen-kicker">GUEST ENTRY</span>
+            <h2 class="screen-title">JOIN PRIVATE ROOM</h2>
+            <p class="screen-subtitle">ENTER YOUR TAG AND THE HOST'S 5-CHAR CODE</p>
+            <div class="input-card" style="display: flex; flex-direction: column; gap: 14px; width:100%; max-width:360px;">
+                <div>
+                    <label class="input-field-label" for="sandbox-client-name">GUEST CALLSIGN</label>
+                    <input type="text" id="sandbox-client-name" placeholder="GUEST NAME" maxlength="10" value="GUEST">
+                </div>
+                <div>
+                    <label class="input-field-label" for="sandbox-input-code">5-CHARACTER ROOM CODE</label>
+                    <input type="text" id="sandbox-input-code" placeholder="ENTER 5-CHAR CODE" maxlength="5" style="text-transform: uppercase;">
+                </div>
+            </div>
+            <div class="menu-buttons" style="margin-top:18px; max-width:360px;">
+                <button class="pixel-btn green" onclick="connectSandboxHost()">CONNECT ROOM</button>
+                <button class="pixel-btn red compact" onclick="showScreen('sandbox-action-screen')">BACK</button>
+            </div>
+        </div>
+    </div>
+
+    <div id="sandbox-guest-lobby-screen" class="screen">
+        <div class="subscreen-shell pixel-card">
+            <span class="screen-kicker">CONNECTED TO ROOM</span>
+            <h2 class="screen-title">WAITING FOR HOST</h2>
+            <div class="spinning-dice" style="margin: 12px auto;">⚔️</div>
+            <p class="lobby-section-heading">CONNECTED PLAYERS</p>
+            <div id="sandbox-guest-list-box" class="pixel-card lobby-list-surface"></div>
+            <p class="lobby-status-text">WAITING FOR HOST TO START...</p>
+            <button class="pixel-btn red compact" style="margin-top:18px;" onclick="disconnectPeer()">LEAVE</button>
+        </div>
+    </div>
+
+    <!-- ===================================================================
+         ONLINE MATCHMAKING SCREEN
+         =================================================================== -->
+    <div id="matchmaking-screen" class="screen">
+        <div class="subscreen-shell pixel-card">
+            <span class="screen-kicker">LIVE QUEUE</span>
+            <h2 class="screen-title" id="match-status-text">INITIALIZING...</h2>
+            <div class="spinning-dice" id="match-loader" style="margin: 14px auto;">⚔️</div>
+            <p id="match-sub-status" class="match-sub-copy">SCANNING THE STREAM FOR PLAYERS...</p>
+            <div class="matchmaking-dots">
+                <span class="dot"></span>
+                <span class="dot"></span>
+                <span class="dot"></span>
+            </div>
+            <p id="match-elapsed" class="match-elapsed-copy">ELAPSED: 00:00</p>
+            <button class="pixel-btn red compact" style="margin-top:20px;" onclick="disconnectPeer()">CANCEL</button>
+        </div>
+    </div>
+
+    <!-- ===================================================================
+         MAIN GAMEPLAY SCREEN (Board is the Hero)
+         =================================================================== -->
+    <div id="game-screen" class="screen large-layout">
+        <div id="match-startup-notice" class="hide">
+            <h3 class="startup-notice-title">⚠️ MATCH RULES</h3>
+            <p id="startup-notice-text"></p>
+        </div>
+
+        <div class="game-header">
+            <div class="score-tag-retro" id="identity-tag">YOUR COLOR: --</div>
+            <div id="wall-counter-display" class="wall-counter-pill">WALLS: INFINITE</div>
+            <div class="timer-box" id="match-timer-display">TIME: 30s</div>
+            <div class="header-actions">
+                <button class="pixel-btn compact grey" onclick="togglePauseMenu(true)" title="PAUSE">⏸</button>
+                <button class="pixel-btn red compact" onclick="confirmExit()">QUIT</button>
+            </div>
+        </div>
+
+        <div class="pixel-board-wrap" id="board-container">
+            <div id="game-board"></div>
+        </div>
+
+        <div class="live-turn-console">
+            <div id="bottom-turn-banner" class="turn-highlight-banner">YOUR TURN</div>
+            <div id="game-live-notice" class="action-logs-footer">REACH YOUR OPPOSITE GLOW EDGE TO WIN!</div>
+        </div>
+    </div>
+
+    <!-- ===================================================================
+         PAUSE OVERLAY
+         =================================================================== -->
+    <div id="pause-overlay" class="modal-overlay">
+        <div class="modal-card pixel-card">
+            <span class="screen-kicker">MATCH PAUSED</span>
+            <h2 class="modal-title">⏸ GAME PAUSED</h2>
+            <p class="modal-body-copy">
+                THE ARENA IS FROZEN. RESUME WHEN READY, OPERATOR.
+            </p>
+            <div class="modal-actions-stack">
+                <button class="pixel-btn green" onclick="togglePauseMenu(false)">RESUME</button>
+                <button class="pixel-btn compact grey" style="width:100%;" onclick="togglePauseMenu(false); showScreen('settings-screen')">SETTINGS</button>
+                <button class="pixel-btn red compact" style="width:100%;" onclick="togglePauseMenu(false); confirmExit()">QUIT MATCH</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- ===================================================================
+         VICTORY & DEFEAT SCREEN
+         =================================================================== -->
+    <div id="victory-screen" class="screen">
+        <canvas id="firecracker-canvas"></canvas>
+        <div class="victory-content pixel-card" id="victory-card-box">
+            <div class="scc-mini-topbar" style="margin-bottom:8px;">
+                <img src="assets/branding/scc-mark-color.svg" alt="SCC" class="scc-brand-logo scc-mini-mark">
+                <span class="scc-mini-label">MATCH COMPLETE</span>
+            </div>
+            <h1 class="victory-title" id="victory-header-status">VICTORY!</h1>
+            <p id="winner-declaration-text" class="victory-subtitle">CONGRATULATIONS!</p>
+            <div class="victory-stats-grid" id="victory-stats-grid">
+                <div class="vstat"><span class="vstat-label">MOVES</span><span class="vstat-value" id="vstat-moves">--</span></div>
+                <div class="vstat"><span class="vstat-label">TIME</span><span class="vstat-value" id="vstat-time">--</span></div>
+                <div class="vstat"><span class="vstat-label">WALLS USED</span><span class="vstat-value" id="vstat-walls">--</span></div>
+            </div>
+            <div class="victory-actions">
+                <button class="pixel-btn green" id="share-results-btn" onclick="shareVictoryTray()">SHARE RESULTS 🏆</button>
+                <button class="pixel-btn blue compact" style="width:100%;" onclick="rematchRequest()">REMATCH 🔁</button>
+                <button class="pixel-btn red compact" style="width:100%;" onclick="confirmExit()">MAIN MENU</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- ===================================================================
+         HOW TO PLAY SCREEN
+         =================================================================== -->
+    <div id="how-to-play-screen" class="screen">
+        <div class="subscreen-shell pixel-card" style="max-width:540px;">
+            <span class="screen-kicker">TACTICAL BRIEFING</span>
+            <h2 class="screen-title">HOW TO PLAY</h2>
+            <p class="screen-subtitle">MASTER MOVEMENT, BLOCKADES, AND PATH CONTROL</p>
+            <div class="rules-card">
+                <div class="rule-row">
+                    <span class="rule-icon">🎯</span>
+                    <div>
+                        <h3 class="rule-title">OBJECTIVE</h3>
+                        <p class="rule-text">REACH YOUR OPPOSITE GLOW EDGE ON THE BOARD BEFORE ANY RIVAL DOES.</p>
+                    </div>
+                </div>
+                <div class="rule-row">
+                    <span class="rule-icon">👣</span>
+                    <div>
+                        <h3 class="rule-title">MOVEMENT</h3>
+                        <p class="rule-text">EACH TURN YOU MAY MOVE ONE TILE UP, DOWN, LEFT OR RIGHT. YOU CANNOT MOVE DIAGONALLY.</p>
+                    </div>
+                </div>
+                <div class="rule-row">
+                    <span class="rule-icon">🧱</span>
+                    <div>
+                        <h3 class="rule-title">WALLS</h3>
+                        <p class="rule-text">PLACE WALLS TO BLOCK RIVALS. WALLS MUST ALWAYS LEAVE EVERY PLAYER A VALID PATH.</p>
+                    </div>
+                </div>
+                <div class="rule-row">
+                    <span class="rule-icon">⏱️</span>
+                    <div>
+                        <h3 class="rule-title">TIMER</h3>
+                        <p class="rule-text">EACH TURN HAS A 30-SECOND COUNTDOWN. LET IT EXPIRE AND YOU LOSE YOUR TURN.</p>
+                    </div>
+                </div>
+                <div class="rule-row">
+                    <span class="rule-icon">🏆</span>
+                    <div>
+                        <h3 class="rule-title">WINNING</h3>
+                        <p class="rule-text">THE FIRST OPERATOR TO TOUCH THE OPPOSITE EDGE (OR CENTER IN 4P) WINS THE MATCH.</p>
+                    </div>
+                </div>
+            </div>
+            <button class="pixel-btn red compact" style="margin-top:18px;" onclick="showScreen('menu-screen')">BACK</button>
+        </div>
+    </div>
+
+    <!-- ===================================================================
+         LEADERBOARD, STATS, ACHIEVEMENTS & MATCH HISTORY HUB
+         =================================================================== -->
+    <div id="leaderboard-screen" class="screen">
+        <div class="subscreen-shell pixel-card leaderboard-card">
+            <span class="screen-kicker">COMPETITIVE HUB</span>
+            <h2 class="screen-title">LEADERBOARD</h2>
+            <p class="screen-subtitle">TOP OPERATORS THIS SEASON</p>
+
+            <div class="hub-tabs" role="tablist">
+                <button class="hub-tab-btn active" data-hub-tab="rankings" onclick="switchHubTab('rankings')">LADDER</button>
+                <button class="hub-tab-btn" data-hub-tab="stats" onclick="switchHubTab('stats')">STATS</button>
+                <button class="hub-tab-btn" data-hub-tab="achievements" onclick="switchHubTab('achievements')">BADGES</button>
+                <button class="hub-tab-btn" data-hub-tab="history" onclick="switchHubTab('history')">HISTORY</button>
+            </div>
+
+            <div id="hub-panel-rankings" class="hub-panel active">
+                <div class="leaderboard-head">
+                    <span>#</span>
+                    <span>OPERATOR</span>
+                    <span>WINS</span>
+                </div>
+                <div id="leaderboard-body" class="leaderboard-body">
+                    <div class="leaderboard-row"><span>1</span><span>FAHAD</span><span>128</span></div>
+                    <div class="leaderboard-row"><span>2</span><span>BLOCKMASTER</span><span>97</span></div>
+                    <div class="leaderboard-row"><span>3</span><span>PIXEL_KING</span><span>84</span></div>
+                    <div class="leaderboard-row"><span>4</span><span>WALLBREAKER</span><span>71</span></div>
+                    <div class="leaderboard-row"><span>5</span><span>NEONRUSH</span><span>65</span></div>
+                    <div class="leaderboard-row"><span>6</span><span>GRIDGHOST</span><span>52</span></div>
+                    <div class="leaderboard-row"><span>7</span><span>OPERATOR_X</span><span>44</span></div>
+                    <div class="leaderboard-row"><span>8</span><span>CYBERFOX</span><span>39</span></div>
+                </div>
+            </div>
+
+            <div id="hub-panel-stats" class="hub-panel">
+                <div id="operator-stats-grid" class="stats-grid"></div>
+            </div>
+
+            <div id="hub-panel-achievements" class="hub-panel">
+                <div id="achievements-list-box" class="achievements-grid"></div>
+            </div>
+
+            <div id="hub-panel-history" class="hub-panel">
+                <div id="match-history-box" class="history-list"></div>
+            </div>
+
+            <button class="pixel-btn red compact" style="margin-top:18px;" onclick="showScreen('menu-screen')">BACK</button>
+        </div>
+    </div>
+
+    <!-- ===================================================================
+         SETTINGS SCREEN
+         =================================================================== -->
+    <div id="settings-screen" class="screen">
+        <div class="subscreen-shell pixel-card" style="max-width:480px;">
+            <span class="screen-kicker">SYSTEM PREFERENCES</span>
+            <h2 class="screen-title">SETTINGS</h2>
+            <p class="screen-subtitle">AUDIO, HAPTICS &amp; VISUAL CONTROLS</p>
+            <div class="settings-card" style="width:100%; max-width:none;">
+                <div class="setting-row">
+                    <div class="setting-label">🔊 SOUND FX</div>
+                    <button class="toggle-btn" id="toggle-sound" onclick="toggleSetting('sound')">ON</button>
+                </div>
+                <div class="setting-row">
+                    <div class="setting-label">🎵 MUSIC</div>
+                    <button class="toggle-btn" id="toggle-music" onclick="toggleSetting('music')">ON</button>
+                </div>
+                <div class="setting-row">
+                    <div class="setting-label">📳 VIBRATION</div>
+                    <button class="toggle-btn" id="toggle-vibration" onclick="toggleSetting('vibration')">ON</button>
+                </div>
+                <div class="setting-row">
+                    <div class="setting-label">🔲 GRID LINES</div>
+                    <button class="toggle-btn" id="toggle-grid" onclick="toggleSetting('grid')">ON</button>
+                </div>
+                <div class="setting-row">
+                    <div class="setting-label">✨ ANIMATIONS</div>
+                    <button class="toggle-btn" id="toggle-animations" onclick="toggleSetting('animations')">ON</button>
+                </div>
+                <div class="setting-row">
+                    <div class="setting-label">🌐 LANGUAGE</div>
+                    <button class="toggle-btn" onclick="showToast('ENGLISH ONLY FOR NOW')">EN</button>
+                </div>
+            </div>
+            <div class="menu-buttons" style="margin-top:16px; max-width:none;">
+                <button class="pixel-btn compact grey" style="width:100%;" onclick="resetSettings()">RESET DEFAULTS</button>
+                <button class="pixel-btn red compact" style="width:100%;" onclick="showScreen('menu-screen')">BACK</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- ===================================================================
+         MODALS (About, Contact, Donation, Patch Notes, Daily Reward, Exit)
+         =================================================================== -->
+    <div id="about-modal" class="modal-overlay">
+        <div class="modal-card pixel-card">
+            <img src="assets/branding/scc-lockup-club-white.svg" alt="Start Coding Club" class="scc-brand-logo" style="height:26px; margin:0 auto 14px;">
+            <h2 class="modal-title">ABOUT BLOCKADE × SCC</h2>
+            <p class="modal-body-copy" style="text-align:left;">
+                WELCOME TO BLOCKADE ARENA — PRESENTED WITH THE OFFICIAL VISUAL IDENTITY OF <strong>START CODING CLUB (SCC)</strong>.<br><br>
+                CREATED BY <strong>FAHAD ISLAM</strong>, A PASSIONATE GAME DEVELOPER DEDICATED TO CRAFTING COMPETITIVE STRATEGY EXPERIENCES.
+            </p>
+            <button class="pixel-btn red compact" style="width:100%;" onclick="toggleModal('about-modal', false)">CLOSE</button>
+        </div>
+    </div>
+
+    <div id="contact-modal" class="modal-overlay">
+        <div class="modal-card pixel-card">
+            <span class="screen-kicker">GET IN TOUCH</span>
+            <h2 class="modal-title">CONTACT</h2>
+            <div class="contact-links">
+                <a href="mailto:fmd87890@gmail.com" class="contact-item email">📩 EMAIL US</a>
+                <a href="https://facebook.com/fahadislam08" target="_blank" rel="noopener" class="contact-item facebook">🌐 FACEBOOK</a>
+            </div>
+            <button class="pixel-btn red compact" style="width:100%;" onclick="toggleModal('contact-modal', false)">CLOSE</button>
+        </div>
+    </div>
+
+    <div id="donation-modal" class="modal-overlay">
+        <div class="modal-card pixel-card" style="max-width:360px;">
+            <span class="screen-kicker">SUPPORT THE ARENA</span>
+            <h2 class="modal-title">DONATION BOX</h2>
+            <p class="modal-body-copy">
+                IF YOU ENJOYED THE EXPERIENCE, CONSIDER SUPPORTING SERVER AND DEVELOPER COSTS!
+            </p>
+            <div class="qr-code-holder">
+                <img src="image/qr.png" alt="UPI QR CODE" onerror="this.style.display='none'; this.nextElementSibling.style.display='block';">
+                <span class="qr-fallback">UPI QR UNAVAILABLE<br>USE ID BELOW</span>
+            </div>
+            <div style="font-size:0.68rem; font-weight:700; letter-spacing:0.1em; color:var(--brand-secondary); margin-bottom:10px;">[ SCAN UPI QR CODE ]</div>
+            <div class="upi-box upi-small" id="upi-string-display">UPI ID: fmd87890@fam</div>
+            <div class="modal-actions-stack">
+                <button class="pixel-btn compact blue" style="width:100%;" onclick="copyUpiId()">📋 COPY UPI ID</button>
+                <button class="pixel-btn red compact" style="width:100%;" onclick="toggleModal('donation-modal', false)">CLOSE</button>
+            </div>
+        </div>
+    </div>
+
+    <div id="patch-notes-modal" class="modal-overlay">
+        <div class="modal-card pixel-card" style="max-width:440px;">
+            <span class="screen-kicker">RELEASE LOG</span>
+            <h2 class="modal-title">PATCH NOTES</h2>
+            <div class="patch-scroll">
+                <div class="patch-entry">
+                    <h3 class="patch-version">v2.0.0 · SCC EDITION</h3>
+                    <ul class="patch-list">
+                        <li>+ OFFICIAL SCC (START CODING CLUB) UI REDESIGN</li>
+                        <li>+ NEW HACKER BOT DIFFICULTY</li>
+                        <li>+ SANDBOX PRIVATE ROOMS (2P / 4P)</li>
+                        <li>+ DAILY LOGIN REWARDS</li>
+                        <li>+ LEADERBOARD, STATS &amp; ACHIEVEMENTS HUB</li>
+                        <li>* IMPROVED MATCHMAKING SPEED</li>
+                        <li>* FIXED WALL PLACEMENT BUG</li>
+                    </ul>
+                </div>
+                <div class="patch-entry">
+                    <h3 class="patch-version">v1.5.0</h3>
+                    <ul class="patch-list">
+                        <li>+ 4 PLAYER ARENA (11x11)</li>
+                        <li>+ VICTORY FIRECRACKER FX</li>
+                        <li>* REDUCED TURN TIMER LAG</li>
+                    </ul>
+                </div>
+            </div>
+            <button class="pixel-btn red compact" style="width:100%; margin-top:8px;" onclick="toggleModal('patch-notes-modal', false)">CLOSE</button>
+        </div>
+    </div>
+
+    <div id="daily-reward-modal" class="modal-overlay">
+        <div class="modal-card pixel-card">
+            <span class="screen-kicker">LOGIN BONUS</span>
+            <h2 class="modal-title">🎁 DAILY REWARD</h2>
+            <div class="spinning-dice" style="margin:10px auto 14px;">🪙</div>
+            <p class="modal-body-copy">
+                LOGIN STREAK: <strong id="streak-count" style="color:var(--brand-secondary);">1</strong> DAY(S)<br>
+                CLAIM YOUR BONUS COINS AND KEEP YOUR STREAK ALIVE!
+            </p>
+            <div class="modal-actions-stack">
+                <button class="pixel-btn green" onclick="claimDailyReward()">CLAIM REWARD</button>
+                <button class="pixel-btn red compact" style="width:100%;" onclick="toggleModal('daily-reward-modal', false)">LATER</button>
+            </div>
+        </div>
+    </div>
+
+    <div id="exit-confirm-modal" class="modal-overlay">
+        <div class="modal-card pixel-card">
+            <span class="maintenance-badge" style="margin-bottom:10px;">⚠️ CONFIRMATION</span>
+            <h2 class="modal-title">LEAVE MATCH?</h2>
+            <p class="modal-body-copy">
+                YOUR PROGRESS IN THIS ARENA WILL BE LOST.
+            </p>
+            <div class="modal-actions-stack">
+                <button class="pixel-btn red" onclick="confirmExit()">YES, QUIT</button>
+                <button class="pixel-btn green compact" style="width:100%;" onclick="toggleModal('exit-confirm-modal', false)">STAY</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- ===================================================================
+         UI BOOTSTRAP & PRESERVED INLINE HELPERS
+         =================================================================== -->
+    <script>
+    (function () {
+        "use strict";
+        var bar = document.getElementById('preload-bar');
+        var step = 0;
+        var boot = setInterval(function () {
+            step += Math.random() * 22;
+            if (step >= 100) {
+                step = 100;
+                clearInterval(boot);
+                setTimeout(function () {
+                    var p = document.getElementById('preloader-screen');
+                    if (p) { p.classList.remove('active-screen'); p.style.display = 'none'; }
+                    var t = document.getElementById('news-ticker');
+                    if (t) { t.classList.remove('hide'); }
+                }, 320);
+            }
+            if (bar) { bar.style.width = step + '%'; }
+        }, 220);
+
+        var DEFAULTS = {
+            sound: true,
+            music: true,
+            vibration: true,
+            grid: true,
+            animations: true
+        };
+        function loadSettings() {
+            try {
+                var raw = localStorage.getItem('blockade_settings');
+                return raw ? Object.assign({}, DEFAULTS, JSON.parse(raw)) : Object.assign({}, DEFAULTS);
+            } catch (e) {
+                return Object.assign({}, DEFAULTS);
+            }
+        }
+        function saveSettings(s) {
+            try { localStorage.setItem('blockade_settings', JSON.stringify(s)); } catch (e) {}
+        }
+        function paintSettings() {
+            var s = loadSettings();
+            Object.keys(DEFAULTS).forEach(function (key) {
+                var btn = document.getElementById('toggle-' + key);
+                if (!btn) { return; }
+                btn.textContent = s[key] ? 'ON' : 'OFF';
+                btn.classList.toggle('off', !s[key]);
+            });
+        }
+        window.toggleSetting = function (key) {
+            var s = loadSettings();
+            s[key] = !s[key];
+            saveSettings(s);
+            paintSettings();
+            if (typeof window.showToast === 'function') {
+                window.showToast(key.toUpperCase() + ': ' + (s[key] ? 'ON' : 'OFF'));
+            }
+        };
+        window.resetSettings = function () {
+            saveSettings(Object.assign({}, DEFAULTS));
+            paintSettings();
+            if (typeof window.showToast === 'function') {
+                window.showToast('SETTINGS RESET');
+            }
+        };
+        document.addEventListener('DOMContentLoaded', paintSettings);
+        paintSettings();
+
+        window.togglePauseMenu = function (show) {
+            var el = document.getElementById('pause-overlay');
+            if (!el) { return; }
+            el.classList.toggle('show', !!show);
+        };
+
+        window.copyRoomCode = function () {
+            var codeEl = document.getElementById('sandbox-code-display');
+            var code = codeEl ? codeEl.textContent.trim() : '';
+            if (!code || code === '-----') {
+                if (typeof window.showToast === 'function') { window.showToast('NO CODE TO COPY'); }
+                return;
+            }
+            copyText(code, 'ROOM CODE COPIED!');
+        };
+
+        window.copyUpiId = function () {
+            copyText('fmd87890@fam', 'UPI ID COPIED!');
+        };
+
+        function copyText(text, message) {
+            var done = function () {
+                if (typeof window.showToast === 'function') { window.showToast(message); }
+            };
+            if (navigator.clipboard && navigator.clipboard.writeText) {
+                navigator.clipboard.writeText(text).then(done).catch(fallback);
+            } else {
+                fallback();
+            }
+            function fallback() {
+                var ta = document.createElement('textarea');
+                ta.value = text;
+                ta.style.position = 'fixed';
+                ta.style.opacity = '0';
+                document.body.appendChild(ta);
+                ta.select();
+                try { document.execCommand('copy'); } catch (e) {}
+                document.body.removeChild(ta);
+                done();
+            }
+        }
+
+        window.claimDailyReward = function () {
+            try {
+                localStorage.setItem('blockade_reward_claimed', new Date().toDateString());
+            } catch (e) {}
+            var chip = document.getElementById('daily-reward-chip');
+            if (chip) { chip.style.display = 'none'; }
+            if (typeof window.toggleModal === 'function') {
+                window.toggleModal('daily-reward-modal', false);
+            }
+            if (typeof window.showToast === 'function') {
+                window.showToast('REWARD CLAIMED! +50 COINS');
+            }
+        };
+
+        (function checkRewardChip() {
+            var chip = document.getElementById('daily-reward-chip');
+            if (!chip) { return; }
+            var claimed = null;
+            try { claimed = localStorage.getItem('blockade_reward_claimed'); } catch (e) {}
+            if (claimed === new Date().toDateString()) {
+                chip.style.display = 'none';
+            }
+        })();
+
+        var elapsedEl = document.getElementById('match-elapsed');
+        var mmStart = null;
+        var mmTimer = null;
+        var mmObserver = new MutationObserver(function () {
+            var screen = document.getElementById('matchmaking-screen');
+            if (!screen || !elapsedEl) { return; }
+            var visible = screen.classList.contains('active-screen') ||
+                          getComputedStyle(screen).display !== 'none';
+            if (visible && !mmTimer) {
+                mmStart = Date.now();
+                mmTimer = setInterval(function () {
+                    var s = Math.floor((Date.now() - mmStart) / 1000);
+                    var mm = String(Math.floor(s / 60)).padStart(2, '0');
+                    var ss = String(s % 60).padStart(2, '0');
+                    elapsedEl.textContent = 'ELAPSED: ' + mm + ':' + ss;
+                }, 1000);
+            } else if (!visible && mmTimer) {
+                clearInterval(mmTimer);
+                mmTimer = null;
+            }
+        });
+        var mmScreen = document.getElementById('matchmaking-screen');
+        if (mmScreen) {
+            mmObserver.observe(mmScreen, { attributes: true, attributeFilter: ['class', 'style'] });
+        }
+
+        window.rematchRequest = function () {
+            if (typeof window.showToast === 'function') {
+                window.showToast('REMATCH REQUEST SENT...');
+            }
+        };
+
+        /* Read-only Stats / Achievements / History Hub Renderer (uses window.Blockade & localStorage) */
+        function renderPlayerHub() {
+            var api = window.Blockade;
+            var statsGrid = document.getElementById('operator-stats-grid');
+            if (statsGrid && api && typeof api.getStats === 'function') {
+                var st = api.getStats();
+                var coins = typeof api.getCoins === 'function' ? api.getCoins() : 0;
+                var winRate = st.matchesPlayed > 0 ? Math.round((st.wins / st.matchesPlayed) * 100) + '%' : '0%';
+                var tiles = [
+                    { label: 'MATCHES PLAYED', value: st.matchesPlayed },
+                    { label: 'WINS / WIN RATE', value: st.wins + ' (' + winRate + ')' },
+                    { label: 'WIN STREAK', value: st.currentStreak + ' (BEST ' + st.bestStreak + ')' },
+                    { label: 'FASTEST WIN', value: st.fastestWinMoves !== null ? st.fastestWinMoves + ' MOVES' : '--' },
+                    { label: 'WALLS PLACED', value: st.wallsPlaced },
+                    { label: 'COINS EARNED', value: coins }
+                ];
+                statsGrid.innerHTML = tiles.map(function (t) {
+                    return '<div class="stat-tile"><div class="stat-tile-label">' + t.label + '</div><div class="stat-tile-value">' + t.value + '</div></div>';
+                }).join('');
+            }
+
+            var achBox = document.getElementById('achievements-list-box');
+            if (achBox && api && Array.isArray(api.ACHIEVEMENTS)) {
+                var unlocked = typeof api.getUnlockedAchievements === 'function' ? api.getUnlockedAchievements() : [];
+                achBox.innerHTML = api.ACHIEVEMENTS.map(function (a) {
+                    var isUnlocked = unlocked.indexOf(a.id) !== -1;
+                    return '<div class="ach-row ' + (isUnlocked ? 'unlocked' : '') + '">' +
+                        '<span class="ach-icon">' + a.icon + '</span>' +
+                        '<div><div class="ach-name">' + a.name + '</div><div class="ach-desc">' + a.desc + '</div></div>' +
+                        '<span class="ach-status">' + (isUnlocked ? 'UNLOCKED' : 'LOCKED') + '</span>' +
+                        '</div>';
+                }).join('');
+            }
+
+            var histBox = document.getElementById('match-history-box');
+            if (histBox) {
+                var hist = [];
+                try {
+                    hist = JSON.parse(localStorage.getItem('blockade_history') || '[]');
+                } catch (e) { hist = []; }
+                if (!Array.isArray(hist) || hist.length === 0) {
+                    histBox.innerHTML = '<div class="empty-state-msg">NO MATCHES RECORDED YET. PLAY A MATCH TO BUILD YOUR HISTORY!</div>';
+                } else {
+                    histBox.innerHTML = hist.map(function (h) {
+                        var outcomeClass = h.won ? 'win' : 'loss';
+                        var outcomeLabel = h.won ? 'VICTORY' : 'DEFEAT';
+                        var modeLabel = String(h.mode || 'MATCH').toUpperCase();
+                        return '<div class="history-row">' +
+                            '<span class="history-outcome ' + outcomeClass + '">' + outcomeLabel + '</span>' +
+                            '<span class="history-meta">' + modeLabel + '</span>' +
+                            '<span class="history-meta">' + (h.moves || 0) + ' MOVES · ' + (h.walls || 0) + ' WALLS</span>' +
+                            '</div>';
+                    }).join('');
+                }
+            }
+        }
+
+        window.switchHubTab = function (tabName) {
+            renderPlayerHub();
+            document.querySelectorAll('.hub-tab-btn').forEach(function (btn) {
+                btn.classList.toggle('active', btn.getAttribute('data-hub-tab') === tabName);
+            });
+            document.querySelectorAll('.hub-panel').forEach(function (panel) {
+                panel.classList.toggle('active', panel.id === 'hub-panel-' + tabName);
+            });
+        };
+
+        var lbScreen = document.getElementById('leaderboard-screen');
+        if (lbScreen) {
+            var lbObserver = new MutationObserver(function () {
+                if (lbScreen.classList.contains('active') || lbScreen.classList.contains('active-screen')) {
+                    renderPlayerHub();
+                }
+            });
+            lbObserver.observe(lbScreen, { attributes: true, attributeFilter: ['class'] });
+        }
+    })();
+    </script>
+    <script src="script.js"></script>
+</body>
+</html>

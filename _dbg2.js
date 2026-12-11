@@ -1,0 +1,25 @@
+﻿const assert = require('assert');
+global.window = global;
+global.document = { getElementById: () => null, addEventListener: ()=>{}, querySelectorAll: ()=>[] , readyState: 'loading' };
+global.AudioContext = class { constructor(){ this.destination={}; this.currentTime=0; this.state='running'; } createGain(){ return {gain:{value:0, exponentialRampToValueAtTime(){}} , connect(){}} } createOscillator(){ return {type:'',frequency:{value:0},connect(){},start(){},stop(){}} } resume(){return Promise.resolve();} };
+global.requestAnimationFrame = (fn)=>0; global.cancelAnimationFrame = ()=>{}; global.navigator = {};
+global.showScreen = ()=>{}; global.showToast = ()=>{}; global.triggerGameNotice = ()=>{};
+global.$ = (id)=>({classList:{add(){},remove(){},toggle(){},contains(){return false;}}, style:{}, textContent:'', innerHTML:'', appendChild(){}, remove(){} , setAttribute(){}});
+global.qsa = ()=>[]; global.isScreenActive = ()=>true;
+const API = require('./script.js');
+const I = API._internals();
+const L = I._live();
+L.setGameMode('pass');
+I.setupFreshMatch();
+L.setActiveTurn('p1'); L.setGameOver(false); L.setWinner(null); L.setActionLock(false);
+L.playerPieces.p1 = {r:8,c:4}; L.playerPieces.p2 = {r:0,c:4};
+L.wallsRemaining.p1 = 10; L.wallsRemaining.p2 = 10;
+for(let r=0;r<8;r++) for(let c=0;c<9;c++) L.hWalls[r][c]=null;
+for(let r=0;r<9;r++) for(let c=0;c<8;c++) L.vWalls[r][c]=null;
+
+const ok = I.attemptWallPlacement('p1','h',4,4,false);
+console.log('ok=',ok);
+console.log('wallsRemaining', L.wallsRemaining);
+console.log('activeTurn', L.activeTurn);
+console.log('hWalls[4][4]', L.hWalls[4][4], 'hWalls[4][5]', L.hWalls[4][5]);
+console.log('gameOver', L.gameOver, 'actionLock', L.actionLock);
